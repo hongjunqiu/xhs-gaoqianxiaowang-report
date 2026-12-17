@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@搞钱小王(实操版) 25条视频全量拆解｜小红书开店·选品·对接1688实战手册</title>
+  <meta name="description" content="全量爬取并逐字拆解小红书博主 @搞钱小王(实操版) 主页全部 25 条视频（51,536 字官方逐字稿 + 评论区全部答疑），系统整理小红书开店配置、自然流运营、爆款选品与 1688 一件代发避坑全攻略。" />
+  <style>
+    :root {
+      --bg: #f7f7f9;
+      --surface: #ffffff;
+      --surface-soft: #f4f4f6;
+      --ink: #18181b;
+      --ink-2: #3f3f46;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --brand: #ff2442;
+      --brand-dark: #d91834;
+      --brand-soft: #fff1f3;
+      --brand-border: #fecdd3;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --max-w: 1060px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Progress Bar */
+    #read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand), #ff6b81);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Top Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 56px;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 4px var(--brand-soft);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 0;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    /* Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #18181b 0%, #27272a 55%, #3b121c 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 36px 32px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(24, 24, 27, 0.16);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255, 36, 66, 0.32), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 36, 66, 0.2);
+      border: 1px solid rgba(255, 36, 66, 0.45);
+      color: #ffd5dc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p.lead {
+      margin: 0 0 22px;
+      color: #d4d4d8;
+      font-size: 15px;
+      max-width: 760px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .stat-lbl {
+      font-size: 12px;
+      color: #a1a1aa;
+      margin-top: 4px;
+    }
+
+    /* Section */
+    section.block {
+      margin-top: 32px;
+      scroll-margin-top: 72px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.6vw, 24px);
+      letter-spacing: -0.01em;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: -8px 0 18px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Pipeline Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .flow-step {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      position: relative;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .flow-step:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand);
+      box-shadow: 0 6px 20px rgba(255, 36, 66, 0.1);
+    }
+    .flow-step .step-idx {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--brand);
+      background: var(--brand-soft);
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .flow-step .step-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .flow-step .step-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      margin: 14px 0;
+      border: 1px solid transparent;
+    }
+    .callout strong.c-title {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+    .callout.tip { background: var(--green-soft); border-color: var(--green-border); color: #064e3b; }
+    .callout.warn { background: var(--amber-soft); border-color: var(--amber-border); color: #78350f; }
+    .callout.danger { background: var(--brand-soft); border-color: var(--brand-border); color: #881337; }
+    .callout.info { background: var(--blue-soft); border-color: var(--blue-border); color: #1e3a8a; }
+
+    /* Tags & Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+    .pill.red { background: var(--brand-soft); color: var(--brand); }
+    .pill.green { background: var(--green-soft); color: var(--green); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+    .pill.blue { background: var(--blue-soft); color: var(--blue); }
+    .pill.gray { background: var(--surface-soft); color: var(--ink-2); }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: var(--surface);
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafafa; }
+
+    /* Lists */
+    ul.clean {
+      margin: 0;
+      padding-left: 20px;
+    }
+    ul.clean li {
+      margin-bottom: 8px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+    ul.clean li strong { color: var(--ink); }
+
+    /* Copyable Script Box */
+    .script-card {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .script-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .script-head span {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { border-color: var(--brand); color: var(--brand); }
+    .copy-btn.copied { background: var(--green); border-color: var(--green); color: #fff; }
+    .script-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    /* Interactive Profit Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .calc-field input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+    }
+    .calc-field input:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+    .calc-result {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .calc-metrics {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .calc-m .m-lbl { font-size: 12px; color: var(--muted); }
+    .calc-m .m-val { font-size: 20px; font-weight: 800; }
+
+    /* Interactive Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #fff;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .check-item:hover { background: #fafafa; }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brand);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.done {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      color: var(--green);
+    }
+    .check-title { font-weight: 700; font-size: 14px; color: var(--ink); }
+    .check-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    /* Video Library Filter */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .f-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .f-btn:hover { border-color: var(--brand); color: var(--brand); }
+    .f-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .search-sort {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-sort input, .search-sort select {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .video-link {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .video-link:hover { color: var(--brand); text-decoration: underline; }
+
+    /* Category Box */
+    .cat-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+    }
+    .cat-box .cat-title {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cat-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .flow-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 18px; border-radius: 16px; }
+      .card { padding: 16px; }
+      .grid-2, .grid-3, .grid-4, .flow-grid { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr 1fr; }
+      .brand-logo span.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="brand-logo" href="#top">
+        <span class="brand-dot"></span>
+        <span>@搞钱小王 实战手册</span>
+      </a>
+      <nav class="nav-links" aria-label="章节导航">
+        <a href="#overview">全链路</a>
+        <a href="#shop">一、开店运营</a>
+        <a href="#sourcing">二、选品拆解</a>
+        <a href="#s1688">三、对接1688</a>
+        <a href="#audit">四、广子与风险</a>
+        <a href="#videos">25条视频库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">小红书全量爬虫逐字拆解 · 25/25 篇官方字幕零遗漏</div>
+      <h1>@搞钱小王(实操版) 实战心得全拆解<br/>小红书开店 · 选品 · 对接 1688 一件代发</h1>
+      <p class="lead">
+        完整抓取小红书博主 <strong>@搞钱小王(实操版)</strong>（小红书号 <code>26523316280</code>，IP 湖北）主页全部 <strong>25 条视频</strong>（<code>2026-09-05</code> ～ <code>2026-12-10</code>），提炼 <strong>51,536 字</strong>官方逐字稿与评论区全部答疑，去伪存真（含广子甄别与平台合规红线提示），一页读完其 10 店近 20 万销量的自然流打法。
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val">25 条 / 100%</div>
+          <div class="stat-lbl">主页视频全量覆盖</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">51,536 字</div>
+          <div class="stat-lbl">官方字幕逐字分析</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">65%~70%</div>
+          <div class="stat-lbl">自然搜索流量营收占比</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">≥ 30%</div>
+          <div class="stat-lbl">建议商品毛利率红线</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="block" id="overview">
+      <div class="section-head">
+        <span class="section-num">OVERVIEW</span>
+        <h2>博主背景与全链路闭环</h2>
+      </div>
+      <div class="card">
+        <ul class="clean">
+          <li><strong>人设与成绩</strong>：00 后理工男（原进厂调试设备）裸辞，与 90 后姐姐搭档做电商 2 年；累计开过近 10 家小红书店，自述总销量 17 万～20 万件、单店最高近 10 万单、年营收 7 位数 / 利润 100 万+。代表爆品：雨季雨伞（第一桶金 7 万）、猪鬃毛梳子（2 个月 5 万单）、某单品 3 个月营收 60 万类目断层第一。</li>
+          <li><strong>核心模式</strong>：<strong>纯自然流（不投流）+ 全程 1688 一件代发（不囤货）+ AI 工具提效 + 垂直类目赛马测品</strong>。</li>
+          <li><strong>最硬核板块</strong>：1688 源头厂筛选、5 问沟通话术、面单与密文防封、千帆多地址配置、乘风「内容广场」选品（均获数千赞藏）。</li>
+        </ul>
+      </div>
+
+      <div class="flow-grid">
+        <a class="flow-step" href="#shop">
+          <span class="step-idx">STEP 1</span>
+          <div class="step-title">开店基建</div>
+          <div class="step-desc">个人店零执照起步 + 千帆支付/三地址/运费宝</div>
+        </a>
+        <a class="flow-step" href="#sourcing">
+          <span class="step-idx">STEP 2</span>
+          <div class="step-title">站内选品</div>
+          <div class="step-desc">4大新手类目 + 乘风内容广场3维验品</div>
+        </a>
+        <a class="flow-step" href="#s1688">
+          <span class="step-idx">STEP 3</span>
+          <div class="step-title">对接 1688</div>
+          <div class="step-desc">5指标筛真工厂 + 5问话术 + 小号打样</div>
+        </a>
+        <a class="flow-step" href="#shop-pricing">
+          <span class="step-idx">STEP 4</span>
+          <div class="step-title">上架测品</div>
+          <div class="step-desc">去1688土味 + 同期2~3品 + 1周/10篇赛马</div>
+        </a>
+        <a class="flow-step" href="#shop-traffic">
+          <span class="step-idx">STEP 5</span>
+          <div class="step-title">自然流起爆</div>
+          <div class="step-desc">4大埋词位吃搜索流 + 普笔转商笔 + 漏斗排错</div>
+        </a>
+        <a class="flow-step" href="#shop-score">
+          <span class="step-idx">STEP 6</span>
+          <div class="step-title">保分扩利</div>
+          <div class="step-desc">死守服务/品质/物流分 + 谈日结月结/自控包装</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- PART 1: SHOP -->
+    <section class="block" id="shop">
+      <div class="section-head">
+        <span class="section-num">PART 01</span>
+        <h2>小红书开店与店铺运营全流程心得</h2>
+      </div>
+      <p class="section-sub">对应视频 #7、#8、#10、#11、#13、#14、#15、#17、#19、#22、#23、#25</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. 店铺类型与多号矩阵规则</h3>
+          <ul class="clean">
+            <li><strong>新手首选个人店</strong>：手机端「我 → 创作者中心 → 全部服务 → 开通店铺」，1 张身份证即可开，勾选<strong>「零星小额交易」</strong>；博主自己多个万单店都是个人店。</li>
+            <li><strong>账号矩阵上限（评论区答疑）</strong>：1 张身份证可实名 <strong>2 个账号</strong>；1 张营业执照可开 <strong>2 家店</strong>；1 家店可绑 <strong>3 个关联号</strong>。卖跨类目/换季品无需多开店，用关联号分开打垂直流量即可。</li>
+            <li><strong>零粉直接卖货</strong>：店铺号不是自媒体，不看粉丝数。新号前 3～4 天正常刷同行互动，发 1 篇普通笔记（问答/求推荐）测号后，直接商笔测品。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2. 垂直铺货与测品铁律</h3>
+          <ul class="clean">
+            <li><strong>严禁铺成「杂货铺」</strong>：小红书按账号受众推流，又卖梳子又卖零食又卖美妆会导致流量泛化、一个都打不爆。</li>
+            <li><strong>同期只测 2～3 个品</strong>：锁定 1 个主营垂直类目，选 2～3 个品同时测，跑出连续出单后集中火力打 1～2 个爆品。</li>
+            <li><strong>测品放弃红线</strong>：在笔记质量与店铺设置均无误的前提下，给单品 <strong>1 周或 10 篇笔记</strong>（最多 2 周）跑流量；仍无动静才换品。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. 电脑端千帆后台「必做 6 项配置」 <span class="pill red">视频 #8 & #23 核心</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:17%">配置项</th>
+                <th style="width:48%">操作要点与博主建议</th>
+                <th style="width:35%">漏做/做错后果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 支付方式</strong></td>
+                <td>店铺管理 → 店铺工具 → 支付方式设置，<strong>3 种支付方式全开</strong>。</td>
+                <td>不开通买家无法付款下单。</td>
+              </tr>
+              <tr>
+                <td><strong>② 公示地址</strong></td>
+                <td>注册必填，填自己<strong>实际能收货的居住地</strong>（博主称不必精确到门牌号）。</td>
+                <td><strong>隐藏兜底作用</strong>：若某商品忘设退货地址，退货默认退回这里，乱填必丢件。</td>
+              </tr>
+              <tr>
+                <td><strong>③ 发货地址</strong></td>
+                <td>地址库新建厂家地址 → 建<strong>「物流模板」</strong>（商品名命名，普通内贸）→ 商品编辑页手动绑定。</td>
+                <td>买家可见省市，<strong>必须跟货源走</strong>；同店勿绑太多跨省极分散地址。</td>
+              </tr>
+              <tr>
+                <td><strong>④ 退货地址</strong></td>
+                <td>向厂家确认（发退货可能分开，<strong>手机号一般填厂家</strong>）→「多地址退货」按<strong>商品维度</strong>逐一绑定。</td>
+                <td>A/B 商品绑混导致退错地址，吃投诉且厂家收不到货不退款。</td>
+              </tr>
+              <tr>
+                <td><strong>⑤ 运费模板 &amp; 运费宝</strong></td>
+                <td>运费模板默认含「全国可发」与「新疆西藏不发」；<strong>强烈建议开通运费宝</strong>（非高退货率类目必开）。</td>
+                <td>厂家运费险保商家、运费宝保买家，两者不互通；开运费宝大幅降纠纷、提转化。</td>
+              </tr>
+              <tr>
+                <td><strong>⑥ 保证金 &amp; 客服</strong></td>
+                <td>保证金<strong>提现前或报平台活动前再交</strong>（关店原路退）；<strong>不推荐开后台内置智能客服</strong>。</td>
+                <td>平台内置机器人答非所问、没温度，且自动回复后消息提示消失，极易漏单吃差评。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Calculator -->
+      <div class="card" id="shop-pricing">
+        <h3>4. 定价公式与毛利率自测计算器 <span class="pill green">博主红线：毛利率 ≥ 30%</span></h3>
+        <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+          博主强调：总成本必须算齐「拿货价 + 发货运费 + 运费宝扣费 + 平台扣点」，再对比头部同行略低定价（常用标高价 + 优惠券/单品特价，如标价 29.9 券后 9.9）。
+        </p>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="c-cost">1688 拿货价 (元)</label>
+            <input id="c-cost" type="number" step="0.1" value="12" />
+          </div>
+          <div class="calc-field">
+            <label for="c-ship">发货运费 (元)</label>
+            <input id="c-ship" type="number" step="0.1" value="3" />
+          </div>
+          <div class="calc-field">
+            <label for="c-ins">每单运费宝 (元)</label>
+            <input id="c-ins" type="number" step="0.1" value="1.5" />
+          </div>
+          <div class="calc-field">
+            <label for="c-fee">平台扣点 (%)</label>
+            <input id="c-fee" type="number" step="0.5" value="5" />
+          </div>
+          <div class="calc-field">
+            <label for="c-price">券后实售价 (元)</label>
+            <input id="c-price" type="number" step="0.1" value="29.9" />
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="calc-metrics">
+            <div class="calc-m">
+              <div class="m-lbl">单件总成本</div>
+              <div class="m-val" id="res-total">¥18.00</div>
+            </div>
+            <div class="calc-m">
+              <div class="m-lbl">预估单件毛利</div>
+              <div class="m-val" id="res-profit">¥11.90</div>
+            </div>
+            <div class="calc-m">
+              <div class="m-lbl">预估毛利率</div>
+              <div class="m-val" id="res-margin">39.8%</div>
+            </div>
+          </div>
+          <div id="res-badge" class="pill green" style="font-size:13px;padding:6px 14px;">达标（符合 ≥30% 利润红线）</div>
+        </div>
+      </div>
+
+      <div class="card" id="shop-traffic">
+        <h3>5. 自然流起爆核心打法：读懂算法 + 搜索埋词 + 漏斗排错</h3>
+        <div class="callout info">
+          <strong class="c-title">先分清两张考卷（视频 #22）</strong>
+          <strong>普通笔记</strong>推泛流量、前 7 天爆发、考 CES 互动分（赞/藏 +1、评/转 +4、关注 +8）；<strong>商品笔记</strong>只推有购买意向的人，<strong>小眼睛少不是限流而是更精准</strong>，往往在<strong>发布 2 周后才爬坡</strong>，考核「点击率 → 加购率 → 支付转化 → 好评 → 发货时效 → 7天/30天GMV」。
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="cat-box">
+            <div class="cat-title"><span>武器 A：死磕搜索流量</span><span class="pill red">占 65%~70% 营收</span></div>
+            <p>
+              推荐流像一阵风，搜索流<strong>断更数月仍能躺赚</strong>。<br/>
+              <strong>3 处找词</strong>：①千帆 APP「搜索运营」（推荐/热搜/蓝海/飙升词，出单归类后刷新）；②小红书搜索框下拉词（越靠上越热）；③搜品名选「可购买」扒同行高赞爆文 Tag（聚光相关性工具验词）。<br/>
+              <strong>4 处埋词</strong>：标题（品类+痛点）、封面（细节实拍或大字提问）、正文（自然植入人群/场景/痛点词 2~3 次不硬堆）、Tag（精准 <strong>≤10 个</strong>）。
+            </p>
+          </div>
+          <div class="cat-box">
+            <div class="cat-title"><span>武器 B：普笔转商笔 + 赛马 + 新商激励</span><span class="pill blue">白嫖泛流量</span></div>
+            <p>
+              ①发种草笔记<strong>先不挂商品链接</strong>吃泛流量池，把 CES 互动分抬高起势后，再<strong>编辑挂上商品链接</strong>降维打击同池商笔；<br/>
+              ②不同时段赛马对手不同，笔记制作快时可<strong>日发多篇（博主最高日发 10 篇）</strong>赛马；<br/>
+              ③白嫖千帆「笔记任务」「话题任务」「笔记灵感」官方免费曝光激励。
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">千帆三阶段数据漏斗排错表（视频 #10，别盲目换品）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>异常阶段</th>
+                <th>千帆核查指标</th>
+                <th>真正病灶</th>
+                <th>对应优化动作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>有浏览、无点击</strong></td>
+                <td>商品访问量低</td>
+                <td>与价格/质量无关，是外层不吸睛</td>
+                <td>优化笔记封面、标题、产品首图与种草差异化</td>
+              </tr>
+              <tr>
+                <td><strong>有点击、无加购</strong></td>
+                <td>加购人数低</td>
+                <td>进商详后没被留住</td>
+                <td>对比同行查价格优势、重写清晰卖点与功效</td>
+              </tr>
+              <tr>
+                <td><strong>有加购、不出单</strong></td>
+                <td>支付订单数低</td>
+                <td>缺信任、决策负担重</td>
+                <td>换掉一眼假 AI 图、补买家秀基础评、写清售后与优惠券</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="shop-score">
+        <h3>6. 店铺分保卫战（视频 #14）</h3>
+        <p style="margin:0 0 10px;font-size:14px;color:var(--ink-2);">
+          <strong>新店暗坑</strong>：真实订单签收满 <strong>20 单</strong>即展示店铺分，且前 20 单早已在后台计分，掉分直接限流。
+        </p>
+        <div class="grid-3">
+          <div class="cat-box">
+            <div class="cat-title"><span>服务分（最先扣）</span><span class="pill red">3分钟回复率</span></div>
+            <p>死守 3 分钟回复硬指标；把尺码/发货/库存设为快捷回复；闲时关掉平台内置自动回复，严防漏回复激怒顾客。</p>
+          </div>
+          <div class="cat-box">
+            <div class="cat-title"><span>品质分</span><span class="pill amber">防差评/品退</span></div>
+            <p>质量原因售后或差评直接扣分。<strong>宁可主动退钱/补发安抚，也绝不吃差评和投诉</strong>——省的那点货钱远不如店铺分值钱。</p>
+          </div>
+          <div class="cat-box">
+            <div class="cat-title"><span>物流分</span><span class="pill blue">按系统时间硬扣</span></div>
+            <p>发货超时、揽收超时无情扣分。前置卡死厂家 48h 发货与揽收时效，出单后当天盯物流、发现压单立刻催。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2: SOURCING -->
+    <section class="block" id="sourcing">
+      <div class="section-head">
+        <span class="section-num">PART 02</span>
+        <h2>选品方法论与爆款拆解心得</h2>
+      </div>
+      <p class="section-sub">对应视频 #2、#4、#6、#12、#16、#18、#20</p>
+
+      <div class="card">
+        <h3>1. 新手「四推四避」类目地图（视频 #16）</h3>
+        <div class="grid-2">
+          <div>
+            <div class="callout tip" style="margin-top:0;">
+              <strong class="c-title">强烈推荐新手起步的 4 大类目</strong>
+              <ul class="clean" style="margin-top:6px;">
+                <li><strong>① 居家日用百货（首选中的首选，尤推收纳 &amp; 清洁）</strong>：博主 17 万+销量中<strong>一半来自此类目</strong>（收纳盒/袋、置物架、过滤网、粘毛器）。客单低、决策快、拍摄重实用不吃高审美、售后极少。</li>
+                <li><strong>② 应急刚需 &amp; 季节/节日爆品</strong>：抓短期确定性爆发窗口捞一波（雨季雨伞赚 7 万、秋冬保暖护膝/暖手宝/手套、七夕礼物、圣诞摆件、春节对联/日历/灯笼/年货）。</li>
+                <li><strong>③ 轻养生低门槛好物</strong>：需求只涨不跌、退货低、极吃搜索流、笔记可用 AI（养生茶、泡脚包、艾草贴、热敷眼罩）。</li>
+                <li><strong>④ 美妆工具（非护肤品）</strong>：小红书女性精准刚需、复购强、毛利相对高、批发供应链成熟（穿戴甲、粉扑、发饰、猪鬃毛梳子）。</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="callout danger" style="margin-top:0;">
+              <strong class="c-title">新手切忌触碰的 4 大高危类目</strong>
+              <ul class="clean" style="margin-top:6px;">
+                <li><strong>❌ 女装</strong>：退货率奇高、售后繁琐、品控难把控，新手极易亏在运费和退货上。</li>
+                <li><strong>❌ 护肤品（水乳/精华/面膜）</strong>：资质门槛高、极易违规、皮肤过敏类客诉风险大。</li>
+                <li><strong>❌ 保健品</strong>：无相关资质严禁碰（轻养生茶/艾草贴与保健品完全不同）。</li>
+                <li><strong>❌ 高客单价 &amp; 独家大品牌</strong>：前期资金压力与试错成本大；无授权大牌必吃侵权投诉且打不过官方。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. 站内免费核心选品法：「乘风内容广场 + 三维验品」（视频 #20）</h3>
+        <ul class="clean">
+          <li><strong>第一步 · 免费进内容广场</strong>：电脑端登录<strong>「乘风推广」</strong>（无需充值投流，店铺号授权即可免费用数据）→ 左上角「数据」→ 创意分析 → <strong>内容广场</strong>。</li>
+          <li><strong>第二步 · 锁定自然流近期爆款</strong>：栏目只选<strong>「电商热门」</strong>（纯自然流商品笔记；<strong>别看左边投流的「电商推广」</strong>）→ 选目标行业（内容类型与来源留空不局限）→ 排序看<strong>「笔记支付订单数」</strong>（及支付金额、转化率）→ 时间选<strong>「近 3 天 / 近 7 天」</strong>。</li>
+          <li><strong>第三步 · 搜品名找作者，进商品页做「3 维验品」</strong>：
+            <div class="grid-3" style="margin-top:10px;">
+              <div class="cat-box">
+                <div class="cat-title"><span>① 正在爆</span><span class="pill red">看标签</span></div>
+                <p>商品名下方是否有「24小时XX人加购」「24小时XX人买过」「销量飙升」——数值越高越爆。</p>
+              </div>
+              <div class="cat-box">
+                <div class="cat-title"><span>② 近期爆</span><span class="pill amber">翻最新评价</span></div>
+                <p>评价选「最新」拉到底部，剔除「已注销账号」刷单评，看<strong>真实买家首评时间与密集度</strong>判断爆发周期。</p>
+              </div>
+              <div class="cat-box">
+                <div class="cat-title"><span>③ 低粉能跟</span><span class="pill green">看粉丝与格局</span></div>
+                <p>看作者是否几百粉起爆、全站有无独家品牌。哪怕有万粉大号，只要大号卖不动而低粉跑出来了就立刻跟！</p>
+              </div>
+            </div>
+          </li>
+          <li style="margin-top:10px;"><strong>补充选品渠道</strong>：小红书「市集」、千帆「商机中心」、抖音/拼多多开品法、以及 AI 对话式批量对比价格/品退率/销量（如视频 #4 演示）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>3. 爆款定品与 5 要素「极致模仿」（视频 #2、#4、#6、#12、#18）</h3>
+        <div class="grid-2">
+          <div>
+            <p style="margin-top:0;font-size:14px;"><strong>人群 → 痛点 → 卖点闭环（猪鬃毛梳子 2 个月 5 万单案例）</strong></p>
+            <ul class="clean">
+              <li><strong>抓痛点来源</strong>：对标爆款正文 + 评论区吐槽 + 商品购后评价 + <strong>淘宝「问大家」</strong>。</li>
+              <li><strong>分人群出笔记</strong>：发缝大/头油/细软塌痛点 → 给学生党讲便宜好用、给宝妈讲材质安全、给上班族讲快速蓬松。</li>
+              <li><strong>实况图必杀技</strong>：内页图大量用 <strong>3～5 秒实况图（Live Photo）</strong> 展示真实按压回弹/上身动态质感，转化远超纯静图。</li>
+            </ul>
+          </div>
+          <div>
+            <p style="margin-top:0;font-size:14px;"><strong>2 套已验证的爆款搭配公式（以记忆枕拆解为例）</strong></p>
+            <ul class="clean">
+              <li><strong>搭配 A（场景效果型）</strong>：人躺枕头场景封面 + 效果标题（「睡醒脖子不僵/睡出直角肩」）+ 正文先戳低头族肩颈痛点再给卖点。</li>
+              <li><strong>搭配 B（价格对比型）</strong>：双品对比封面 + 价格反差标题（「300 vs 50」）+ 正文讲线下/代购高价与当下福利价冲击。</li>
+              <li><strong>AI 视觉边界（评论区补充）</strong>：测品期可用 AI 复刻场景/转实况图/出 1:1 主图与 3:4 详情页；但<strong>能实拍尽量买样实拍</strong>，借网图模特换装的笔记起量后务必换自己肖像或不露脸图。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 3: 1688 -->
+    <section class="block" id="s1688">
+      <div class="section-head">
+        <span class="section-num">PART 03</span>
+        <h2>对接 1688 与一件代发供应链全流程心得</h2>
+      </div>
+      <p class="section-sub">全号含金量最高板块（置顶视频 #1 单条 7,098 赞 / 9,109 藏）· 对应视频 #1、#3、#5、#9、#13、#15、#21、#24</p>
+
+      <div class="card">
+        <h3>1. 合规底线：彻底分清「一件代发」vs「无货源代拍」（视频 #21、#24）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>❌ 无货源代拍（平台严打封店）</th>
+                <th>✅ 正规一件代发（博主 20 万单实操安全）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>货源来源</strong></td>
+                <td>去淘宝/拼多多等零售平台现买现发</td>
+                <td>对接 1688 源头工厂或正规批发商建立合作</td>
+              </tr>
+              <tr>
+                <td><strong>下单同步</strong></td>
+                <td>手动复制 / 频繁解密买家信息</td>
+                <td>正规代发铺货工具自动推送，<strong>全程密文发货</strong></td>
+              </tr>
+              <tr>
+                <td><strong>快递面单</strong></td>
+                <td>带其他平台 Logo 或零售平台发短信穿帮</td>
+                <td><strong>小红书面单</strong> 或 <strong>真·无痕面单</strong></td>
+              </tr>
+              <tr>
+                <td><strong>发货地址</strong></td>
+                <td>全店默认填一个假地址，与实际物流不符</td>
+                <td>每个商品独立配物流模板，真实匹配工厂发货地</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout danger">
+          <strong class="c-title">博主重点点名避雷：千万别从拼多多拿货代发！</strong>
+          即使你跟拼多多商家约好了用无痕面单，<strong>拼多多平台会绕过商家直接给收件人发带有「拼多多」字样的短信</strong>。买家在小红书下单却收到拼多多短信，反手一个投诉直接封店！
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. 在 1688 筛出真源头工厂的 5 个硬指标（视频 #1、#3、#9）</h3>
+        <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+          拿货价快赶上同行售价？只有三种原因：①遇到<strong>二道贩子</strong>抬价；②同行是<strong>工厂自营</strong>（解法：用<strong>爆款迁移打法</strong>找同卖点相似款避开正面价格战）；③开口露怯被报零售价。
+        </p>
+        <div class="grid-3">
+          <div class="cat-box">
+            <div class="cat-title"><span>① 平台硬认证</span><span class="pill red">必看</span></div>
+            <p>必须有<strong>「牛头（实力商家）」</strong>或<strong>「超级工厂」</strong>标志之一。口号「日发万单」全是虚的，只认资质。</p>
+          </div>
+          <div class="cat-box">
+            <div class="cat-title"><span>② 经营年限</span><span class="pill amber">2~3年以上</span></div>
+            <p>看牛头/超厂后面的入驻年份，优先选 <strong>2～3 年以上</strong>老厂，经营越久卷款跑路与断供风险越低。</p>
+          </div>
+          <div class="cat-box">
+            <div class="cat-title"><span>③ 店铺垂直度</span><span class="pill blue">拒杂货铺</span></div>
+            <p>真工厂只专注做手底下一个垂直品类；货架上美妆、厨具、衣服啥都卖的<strong>杂货铺</strong>100% 是二道贩子，直接划走。</p>
+          </div>
+          <div class="cat-box">
+            <div class="cat-title"><span>④ 产业带匹配</span><span class="pill green">核对产区</span></div>
+            <p>小商品看<strong>义乌</strong>、居家日用看<strong>潮汕</strong>、服装看<strong>杭州</strong>；产区完全不搭边的大概率是中间商倒货。</p>
+          </div>
+          <div class="cat-box">
+            <div class="cat-title"><span>⑤ 响应率 &amp; 回头率</span><span class="pill gray">看售后质量</span></div>
+            <p>响应率决定出事后回复速度，回头率反映问题解决质量；想省事可直接刷 <strong>1688「珠峰榜」</strong>（各品类头部大厂）。</p>
+          </div>
+          <div class="cat-box">
+            <div class="cat-title"><span>⑥ 履约进阶路径</span><span class="pill green">扩利润</span></div>
+            <p>前期工具自动同步需<strong>先垫付</strong>（支持「一件多拍」与手动关联货源）；有量后找老板谈<strong>日结/月结</strong>，爆单或大促可<strong>批量自囤品控换包装</strong>。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Checklist: 5 Questions + 2 Actions -->
+      <div class="card">
+        <h3>3. 合作前必问「5 个核心问题」+ 上架前「2 个保命动作」 <span class="pill red">可勾选自检清单</span></h3>
+        <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+          点击即可勾选（自动保存在当前浏览器），每对接一家 1688 新工厂前逐条核验一遍：
+        </p>
+        <div id="factory-checklist"></div>
+      </div>
+
+      <!-- Copyable Scripts -->
+      <div class="card">
+        <h3>4. 不露怯的「1688 工厂三步沟通话术」（视频 #5、#9、#15）</h3>
+        <div class="callout warn" style="margin-top:0;">
+          <strong class="c-title">沟通铁律：分步问、别露怯、别一股脑全甩过去！</strong>
+          日均 0~2 单没稳出单时先跑通闭环，别问一大堆把老板问烦；开口千万别问「在吗？一件代发多少钱？」。按下面三步循序渐进，博主称几乎从没失手：
+        </div>
+
+        <div class="script-card">
+          <div class="script-head">
+            <span>Step 1 · 自报家门 + 适当画饼，先拿发货地址与报价空间</span>
+            <button class="copy-btn" data-copy="老板你好，我这边是做小红书店铺的，最近测到你家这款产品数据不错（目前店铺日均出单稳定），想长期在你家拿货合作。方便先拿样测试一下吗？后续起量每天几百单的话，代发价有没有优惠空间？另外麻烦发一下发货地址，我先在系统里配置好。">一键复制</button>
+          </div>
+          <p class="script-text">「老板你好，我这边是做小红书店铺的，最近测到你家这款产品数据不错（目前店铺日均出单稳定），想长期在你家拿货合作。方便先拿样测试一下吗？后续起量每天几百单的话，代发价有没有优惠空间？另外麻烦发一下发货地址，我先在系统里配置好。」</p>
+        </div>
+
+        <div class="script-card">
+          <div class="script-head">
+            <span>Step 2 · 拿到发货地后，顺带核对快递、面单、密文与退货地址</span>
+            <button class="copy-btn" data-copy="收到谢谢老板！再顺便确认几个履约细节：咱们平时发什么快递、48小时内能不能保证真实揽收？支持小红书面单或无痕面单（不带店铺名、包裹不塞卡片）以及密文直接发货吗？另外退货地址和刚才的发货地址是不是同一个，不是的话麻烦补发我一下。">一键复制</button>
+          </div>
+          <p class="script-text">「收到谢谢老板！再顺便确认几个履约细节：咱们平时发什么快递、48小时内能不能保证真实揽收？支持小红书面单或无痕面单（不带店铺名、包裹不塞卡片）以及密文直接发货吗？另外退货地址和刚才的发货地址是不是同一个，不是的话麻烦补发我一下。」</p>
+        </div>
+
+        <div class="script-card">
+          <div class="script-head">
+            <span>Step 3 · 最后敲定售后运费划分、库存预警与图片/版权授权</span>
+            <button class="copy-btn" data-copy="合作前还有最后两点确认一下，方便我在系统里提前配好规则：1）买家拒收拦截、无理由退货、质量问题品退这三种情况，运费和补发怎么划分？2）这款日常库存稳不稳，爆单补货需要几天？3）详情页和模特图是咱们自有版权、允许我们直接使用吗？产品有没有专利或品牌授权限制？">一键复制</button>
+          </div>
+          <p class="script-text">「合作前还有最后两点确认一下，方便我在系统里提前配好规则：1）买家拒收拦截、无理由退货、质量问题品退这三种情况，运费和补发怎么划分？2）这款日常库存稳不稳，爆单补货需要几天？3）详情页和模特图是咱们自有版权、允许我们直接使用吗？产品有没有专利或品牌授权限制？」</p>
+        </div>
+
+        <div class="callout tip" style="margin-bottom:0;">
+          <strong class="c-title">实操小窍门（视频 #15、#23）</strong>
+          ① <strong>遇到厂家嫌麻烦不给退货地址怎么办？</strong> 直接自己去它 1688 店里拍一单，到货后点「申请退货退款」，系统会自动弹出真实退货地址（但配合度太差的厂家建议直接换掉）；<br/>
+          ② <strong>1688 写「包邮」的常见误区</strong>：包邮通常只包发出运费，<strong>不包买家无理由退货运费</strong>，属正常行规；只有质量问题才可找厂家报销退款/补发，且遇投诉先自垫安抚买家保店铺分，再去向厂家报备报销。
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 4: AUDIT -->
+    <section class="block" id="audit">
+      <div class="section-head">
+        <span class="section-num">PART 04</span>
+        <h2>客观视角：广子甄别与平台合规风险警示</h2>
+      </div>
+      <p class="section-sub">基于 25 条完整逐字稿交叉比对，帮你剥离商业推广滤镜、避开高危灰区操作</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. 商业合作与推广视频清单（8 条）</h3>
+          <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">
+            博主底层电商实操扎实，但 10 月中旬起商单明显增多，看以下视频时<strong>只学方法论，按需理性评估付费工具</strong>：
+          </p>
+          <ul class="clean">
+            <li><strong>视频 #2</strong>：推广 <strong>易可图</strong>（AI 爆款复刻/套图/图生视频，需付费）</li>
+            <li><strong>视频 #3</strong>：推广 <strong>1688 商人节</strong>（12 月 15 日大促节点 + 珠峰榜）</li>
+            <li><strong>视频 #4、#9</strong>：推广 <strong>Accio / Accio Work</strong>（阿里系 AI 选品背调询盘工具）</li>
+            <li><strong>视频 #6</strong>：推广 <strong>美图设计室</strong>（AI 真人模特图/带货视频，需付费积分）</li>
+            <li><strong>视频 #11</strong>：推广小红书官方 <strong>好生意薯</strong> 填表拉新</li>
+            <li><strong>视频 #12</strong>：推广 <strong>豆包电脑版</strong>（AI 拆解爆款提示词）</li>
+            <li><strong>视频 #14</strong>：推广 <strong>福客 AI</strong>（AI 客服，<strong>且当时明确暂不支持小红书</strong>）</li>
+            <li><strong>评论区自有变现</strong>：几乎全视频置顶推广其自制《新手开店学习资料》（1 万余字付费文档）及引流带学员。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2. 务必警惕的 3 大灰区/高风险打法</h3>
+          <div class="callout danger" style="margin-top:0;">
+            <strong class="c-title">⚠️ 风险一：刷单动销、拍退/空包、找托儿与返现好评（视频 #7、#17）</strong>
+            找亲友/大学生刷 100～200 单、评论区提及「拍退/空包」、小号装买家「找托儿」、抽奖让用户先下单给五星带图返全款——均触及小红书<strong>虚假交易 / 诱导好评 / 刷单炒信</strong>红线，一旦被风控命中将面临商品下架、限流、扣分甚至封店罚没保证金。
+          </div>
+          <div class="callout warn">
+            <strong class="c-title">⚠️ 风险二：借网图/日韩模特图 AI 换装与二次编辑（视频 #6、#11）</strong>
+            即便打算「起量后再二次编辑换成自己肖像」，在起量窗口期即已存在肖像权与原创投诉风险，且大幅修改已起量笔记的素材可能导致流量中断。优先实拍或用正规商用授权图。
+          </div>
+          <div class="callout info" style="margin-bottom:0;">
+            <strong class="c-title">ℹ️ 提醒三：「低精力躺赚」的幸存者偏差</strong>
+            纯自然流虽省广告费，但「选品盯数据 + 日更数篇赛马 + 死守 3 分钟客服 + 每天盯物流催揽收」实际非常耗费时间精力；此外博主在评论区曾提及的「9.15 代发自动同步配置教程」目前在主页已不可见。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 5: ALL 25 VIDEOS -->
+    <section class="block" id="videos">
+      <div class="section-head">
+        <span class="section-num">ARCHIVE</span>
+        <h2>全部 25 条视频完整索引库</h2>
+      </div>
+      <p class="section-sub">支持按专题/纯干货筛选、关键词搜索与点赞/收藏/时间排序，点击标题直达小红书原视频</p>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="filter-pills" id="filter-pills">
+            <button class="f-btn active" data-filter="all">全部 (25)</button>
+            <button class="f-btn" data-filter="1688">对接 1688</button>
+            <button class="f-btn" data-filter="sourcing">选品与拆爆款</button>
+            <button class="f-btn" data-filter="shop">开店与自然流运营</button>
+            <button class="f-btn" data-filter="pure">仅看纯干货 (17)</button>
+            <button class="f-btn" data-filter="ad">含工具推广 (8)</button>
+          </div>
+          <div class="search-sort">
+            <input id="v-search" type="search" placeholder="搜索标题或核心干货..." />
+            <select id="v-sort" aria-label="排序方式">
+              <option value="likes">按点赞从高到低</option>
+              <option value="collects">按收藏从高到低</option>
+              <option value="date-desc">按发布时间（新→旧）</option>
+              <option value="index">按主页顺序</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:46px">#</th>
+                <th style="width:98px">发布日期</th>
+                <th>视频标题（点击直达原帖）</th>
+                <th style="width:68px">时长</th>
+                <th style="width:110px">赞 / 藏</th>
+                <th style="width:200px">核心干货与性质</th>
+              </tr>
+            </thead>
+            <tbody id="video-tbody"></tbody>
+          </table>
+        </div>
+        <div id="v-count" style="margin-top:10px;font-size:12.5px;color:var(--muted);"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>数据来源：小红书 <strong>@搞钱小王(实操版)</strong>（ID: 26523316280）主页全量 25 条视频官方字幕与评论区答疑 · 抓取时间 2026-12-16</p>
+      <p>本页面仅作电商运营方法论梳理与学习参考，不构成任何商业背书；涉及平台规则的灰区操作请务必遵守平台官方合规要求。</p>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Reading progress bar & active nav
+    const progressEl = document.getElementById('read-progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      progressEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }, { passive: true });
+
+    // 2. Profit Calculator
+    const cIds = ['c-cost', 'c-ship', 'c-ins', 'c-fee', 'c-price'];
+    function updateCalc() {
+      const cost = parseFloat(document.getElementById('c-cost').value) || 0;
+      const ship = parseFloat(document.getElementById('c-ship').value) || 0;
+      const ins = parseFloat(document.getElementById('c-ins').value) || 0;
+      const feePct = parseFloat(document.getElementById('c-fee').value) || 0;
+      const price = parseFloat(document.getElementById('c-price').value) || 0;
+      const fee = price * (feePct / 100);
+      const total = cost + ship + ins + fee;
+      const profit = price - total;
+      const margin = price > 0 ? (profit / price) * 100 : 0;
+
+      document.getElementById('res-total').textContent = '¥' + total.toFixed(2);
+      document.getElementById('res-profit').textContent = (profit >= 0 ? '¥' : '-¥') + Math.abs(profit).toFixed(2);
+      document.getElementById('res-margin').textContent = margin.toFixed(1) + '%';
+
+      const badge = document.getElementById('res-badge');
+      if (margin >= 30) {
+        badge.className = 'pill green';
+        badge.textContent = '✅ 达标（符合博主 ≥30% 毛利红线）';
+      } else if (margin >= 15) {
+        badge.className = 'pill amber';
+        badge.textContent = '⚠️ 偏薄（低于 30% 红线，建议谈价或换源头厂）';
+      } else {
+        badge.className = 'pill red';
+        badge.textContent = '❌ 过低/亏损（无足够利润空间，慎做）';
+      }
+    }
+    cIds.forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+    updateCalc();
+
+    // 3. Copy Script Buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        const orig = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    });
+
+    // 4. Interactive Factory Checklist (5 Questions + 2 Actions)
+    const CHECKS = [
+      { id: 'q1', title: '问清① 快递与真实揽收时效', desc: '优先三通一达等主流快递；硬底线 48h 发货 + 24~48h 真实揽收，严防厂家缺货「打空单」导致揽收超时罚款扣分。' },
+      { id: 'q2', title: '问清② 日常库存与爆单补货周期', desc: '确认现货是否稳定、爆单需几天补货、库存低至多少能提前通知预警，避免爆单断供封店。' },
+      { id: 'q3', title: '问清③ 面单类型 + 必须支持密文发货（生死红线！）', desc: '优先小红书面单，其次真·无痕面单（严防空白面单文字游戏：绝不能在地址后加厂家店名、绝不能包裹塞返现小卡片）；必须支持不解密直接密文打单，频繁解密必触无货源风控！' },
+      { id: 'q4', title: '问清④ 售后责任划分与三类退货运费', desc: '提前谈清：买家拒收/拦截、无理由退货、质量问题品退各自运费归谁，及质量问题退款/补发能否向厂家报销。' },
+      { id: 'q5', title: '问清⑤ 图片版权授权 & 产品专利/品牌限制', desc: '用厂家模特图/详情图前确认自有版权并获授权（防连坐盗图侵权）；核查产品无外观专利及独家大牌侵权风险。' },
+      { id: 'a1', title: '动作① 打样 / 小号自测走一遍完整下单链路', desc: '用小号在自己店铺拍一单走自动同步，一次五验：实物质量、包装好坏、真实揽收速度、真无痕+真密文面单、包裹内有无私塞小卡片。' },
+      { id: 'a2', title: '动作② 同品至少留 2~3 家同产区备用工厂', desc: '爆单时主厂断货可秒切备胎（注意切厂时分清两家订单及对应发退货地址，切勿混杂）。' }
+    ];
+    const STORAGE_KEY = 'xhs_gxw_checklist_v1';
+    let savedChecks = {};
+    try { savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+
+    const clRoot = document.getElementById('factory-checklist');
+    function renderChecklist() {
+      clRoot.innerHTML = CHECKS.map(item => {
+        const checked = Boolean(savedChecks[item.id]);
+        return `
+          <label class="check-item ${checked ? 'done' : ''}">
+            <input type="checkbox" data-cid="${item.id}" ${checked ? 'checked' : ''} />
+            <div>
+              <div class="check-title">${item.title}</div>
+              <div class="check-desc">${item.desc}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+      clRoot.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          savedChecks[cb.dataset.cid] = cb.checked;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks)); } catch {}
+          renderChecklist();
+        });
+      });
+    }
+    renderChecklist();
+
+    // 5. All 25 Videos Data (100% verified from crawl)
+    const VIDEOS = [
+      { idx: 1, date: '2026-09-11', title: '一件代发找到厂家后，这些问题必须问清楚‼️', dur: '6:06', likes: 7098, cols: 9109, cat: '1688', ad: false, tag: '3看5问2动作 · 置顶第一爆文', url: 'https://www.xiaohongshu.com/explore/6aa397ba0000000028034e80' },
+      { idx: 2, date: '2026-10-16', title: '如何低成本跑通小红书电商', dur: '5:07', likes: 4039, cols: 3368, cat: 'sourcing', ad: true, adName: '易可图', tag: 'AI爆款复刻/实况图/套图', url: 'https://www.xiaohongshu.com/explore/6ad1ea1d000000001a02a77c' },
+      { idx: 3, date: '2026-12-10', title: '年底冲刺❗如何稳定货源搞点小钱💰', dur: '3:10', likes: 1022, cols: 305, cat: '1688', ad: true, adName: '1688商人节', tag: '4指标选厂 + 珠峰榜 + 年底备货', url: 'https://www.xiaohongshu.com/explore/6b1ab81a000000000901d668' },
+      { idx: 4, date: '2026-12-02', title: '单店5w+销量，我的爆款定品攻略❗❗', dur: '3:56', likes: 766, cols: 662, cat: 'sourcing', ad: true, adName: 'Accio', tag: '猪鬃毛梳子5万单定品 + AI背调', url: 'https://www.xiaohongshu.com/explore/6b0ff8c7000000002f02cb32' },
+      { idx: 5, date: '2026-11-29', title: '电商人如何对接源头工厂❓', dur: '5:34', likes: 467, cols: 724, cat: '1688', ad: false, tag: '对接话术不露怯 + 5大核心核查', url: 'https://www.xiaohongshu.com/explore/6b0c2ff1000000002b036355' },
+      { idx: 6, date: '2026-11-23', title: '保姆教学‼️不花💰小白也能做模特摄影师的活', dur: '3:03', likes: 362, cols: 302, cat: 'sourcing', ad: true, adName: '美图设计室', tag: 'AI真人模特换装图 + 带货视频', url: 'https://www.xiaohongshu.com/explore/6b04104e000000002500a75e' },
+      { idx: 7, date: '2026-11-19', title: '发完笔记📝别只会傻等着出单了🥲', dur: '3:52', likes: 648, cols: 564, cat: 'shop', ad: false, tag: '破零动销 + 找托儿（含灰区风险）', url: 'https://www.xiaohongshu.com/explore/6afee952000000002b005268' },
+      { idx: 8, date: '2026-11-11', title: '一条视频教会你✅开🍠店详细操作流程‼️', dur: '5:56', likes: 586, cols: 694, cat: 'shop', ad: false, tag: '手/电脑端开店 + 千帆必做6配置', url: 'https://www.xiaohongshu.com/explore/6af4592d000000001f017c4e' },
+      { idx: 9, date: '2026-11-08', title: '电商小白怎么找到低价货源⁉️', dur: '5:00', likes: 720, cols: 1041, cat: '1688', ad: true, adName: 'Accio Work', tag: '避二道贩 + 爆款迁移 + 画饼谈价', url: 'https://www.xiaohongshu.com/explore/6af00560000000001201e402' },
+      { idx: 10, date: '2026-11-01', title: '如何快速打出爆款笔记❗', dur: '3:16', likes: 241, cols: 278, cat: 'shop', ad: false, tag: '千帆3阶段数据漏斗排错', url: 'https://www.xiaohongshu.com/explore/6ae756f4000000002701756a' },
+      { idx: 11, date: '2026-10-30', title: '想要店铺爆单💥埋词比日更重要100倍‼️', dur: '2:44', likes: 165, cols: 139, cat: 'shop', ad: true, adName: '好生意薯', tag: '标题/封面/正文/Tag 4大埋词位', url: 'https://www.xiaohongshu.com/explore/6ae416d50000000026000be0' },
+      { idx: 12, date: '2026-10-26', title: '突然发现所有的爆款都是有规律的❗❗', dur: '5:44', likes: 1510, cols: 1913, cat: 'sourcing', ad: true, adName: '豆包电脑版', tag: '人群→痛点→极致模仿拆爆款', url: 'https://www.xiaohongshu.com/explore/6aded477000000000300773b' },
+      { idx: 13, date: '2026-10-18', title: '新手做一件代发📦别再被坑了❗😅', dur: '6:33', likes: 330, cols: 313, cat: '1688', ad: false, tag: '一件代发8大高频坑（定价/退货/铺货）', url: 'https://www.xiaohongshu.com/explore/6ad4d3a0000000002800bfa0' },
+      { idx: 14, date: '2026-10-13', title: '电商AI邪修技巧‼️普通人也能稳稳搞钱💰', dur: '7:36', likes: 149, cols: 106, cat: 'shop', ad: true, adName: '福客AI', tag: '服务/品质/物流店铺分保卫战', url: 'https://www.xiaohongshu.com/explore/6ace028c0000000012038bff' },
+      { idx: 15, date: '2026-10-09', title: '新手🍠店一件代发，这些问题必须搞清楚‼️', dur: '5:35', likes: 378, cols: 328, cat: '1688', ad: false, tag: '6大卡点 + 分步问地址 + 运费宝区别', url: 'https://www.xiaohongshu.com/explore/6ac8e2c1000000001a028657' },
+      { idx: 16, date: '2026-10-05', title: '小白🍠店爆单，抓这几个类目就够了‼️', dur: '5:36', likes: 698, cols: 622, cat: 'sourcing', ad: false, tag: '新手4大推荐类目 + 4大避坑类目', url: 'https://www.xiaohongshu.com/explore/6ac3a910000000001803a46e' },
+      { idx: 17, date: '2026-10-01', title: '不花一分钱💰照样让笔记📝流量远超投流笔记', dur: '5:33', likes: 524, cols: 436, cat: 'shop', ad: false, tag: 'CES机制 + 普笔转商笔 + 评论区抽奖', url: 'https://www.xiaohongshu.com/explore/6abe7de5000000001803b798' },
+      { idx: 18, date: '2026-09-28', title: '学会拆解爆款🔥店铺爆单像呼吸一样简单', dur: '5:11', likes: 535, cols: 585, cat: 'sourcing', ad: false, tag: '记忆枕5要素拆解 + 2套爆款搭配', url: 'https://www.xiaohongshu.com/explore/6aba8f87000000001501777c' },
+      { idx: 19, date: '2026-09-25', title: '不花钱0️⃣投入，让🍠店流量暴涨📈200%', dur: '3:50', likes: 861, cols: 882, cat: 'shop', ad: false, tag: '搜索下拉词 + 可购买扒同行Tag', url: 'https://www.xiaohongshu.com/explore/6ab67e680000000013018523' },
+      { idx: 20, date: '2026-09-23', title: '0基础3️⃣分钟跑通小红书🍠开店-（选品工具篇', dur: '6:51', likes: 1239, cols: 1564, cat: 'sourcing', ad: false, tag: '乘风内容广场 + 3维验品核心教程', url: 'https://www.xiaohongshu.com/explore/6ab3821e000000001a02b764' },
+      { idx: 21, date: '2026-09-21', title: '小红书📕做一件代发，如何避免无货源违规❓❓', dur: '6:30', likes: 2387, cols: 2387, cat: '1688', ad: false, tag: '空白vs无痕面单 + 密文 + 避雷拼多多', url: 'https://www.xiaohongshu.com/explore/6ab0d820000000003401a99d' },
+      { idx: 22, date: '2026-09-18', title: '做对4️⃣个关键动作，从0出单到日入4位数💰', dur: '5:42', likes: 452, cols: 390, cat: 'shop', ad: false, tag: '商笔算法逻辑 + 4个自然流增流动作', url: 'https://www.xiaohongshu.com/explore/6aad54d1000000001203d8ad' },
+      { idx: 23, date: '2026-09-14', title: '一分钟教你学会👉小红书店铺不同地址设置', dur: '4:55', likes: 474, cols: 493, cat: 'shop', ad: false, tag: '公示/发货/多地址退货保姆配置', url: 'https://www.xiaohongshu.com/explore/6aa7a4cc00000000290108f0' },
+      { idx: 24, date: '2026-09-07', title: '无货源和一件代发不是一回事，别被吓住了', dur: '5:18', likes: 834, cols: 970, cat: '1688', ad: false, tag: '代拍 vs 一件代发 3大本质区别', url: 'https://www.xiaohongshu.com/explore/6a9eb36c00000000120371e7' },
+      { idx: 25, date: '2026-09-05', title: '不花一分钱，让🍠店铺流量暴涨📈200%', dur: '2:27', likes: 1302, cols: 1531, cat: 'shop', ad: false, tag: '千帆搜索运营4组词 · 首条爆文', url: 'https://www.xiaohongshu.com/explore/6a9c2cd30000000012036ba7' }
+    ];
+
+    let curFilter = 'all';
+    const tbody = document.getElementById('video-tbody');
+    const searchEl = document.getElementById('v-search');
+    const sortEl = document.getElementById('v-sort');
+    const countEl = document.getElementById('v-count');
+
+    function renderVideos() {
+      const q = (searchEl.value || '').trim().toLowerCase();
+      let list = VIDEOS.filter(v => {
+        if (curFilter === 'pure' && v.ad) return false;
+        if (curFilter === 'ad' && !v.ad) return false;
+        if (['1688', 'sourcing', 'shop'].includes(curFilter) && v.cat !== curFilter) return false;
+        if (q && !(v.title.toLowerCase().includes(q) || v.tag.toLowerCase().includes(q) || (v.adName || '').toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const sortMode = sortEl.value;
+      list.sort((a, b) => {
+        if (sortMode === 'likes') return b.likes - a.likes;
+        if (sortMode === 'collects') return b.cols - a.cols;
+        if (sortMode === 'date-desc') return b.date.localeCompare(a.date);
+        return a.idx - b.idx;
+      });
+
+      tbody.innerHTML = list.map(v => `
+        <tr>
+          <td><strong>#${v.idx}</strong></td>
+          <td style="white-space:nowrap;color:var(--muted);">${v.date}</td>
+          <td><a class="video-link" href="${v.url}" target="_blank" rel="noopener noreferrer">${v.title}</a></td>
+          <td style="white-space:nowrap;color:var(--muted);">${v.dur}</td>
+          <td style="white-space:nowrap;"><strong>${v.likes.toLocaleString()}</strong> / ${v.cols.toLocaleString()}</td>
+          <td>
+            <div style="margin-bottom:4px;">
+              ${v.ad ? `<span class="pill amber">含 ${v.adName} 推广</span>` : `<span class="pill green">纯干货</span>`}
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-2);">${v.tag}</div>
+          </td>
+        </tr>
+      `).join('');
+      countEl.textContent = `当前显示 ${list.length} / ${VIDEOS.length} 条视频`;
+    }
+
+    document.querySelectorAll('#filter-pills .f-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filter-pills .f-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curFilter = btn.dataset.filter;
+        renderVideos();
+      });
+    });
+    searchEl.addEventListener('input', renderVideos);
+    sortEl.addEventListener('change', renderVideos);
+    renderVideos();
+  </script>
+</body>
+</html>
